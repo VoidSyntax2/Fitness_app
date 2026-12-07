@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitness Planner</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; padding:16px; }
+  .card { max-width:480px; margin:0 auto 16px; background:#1e293b; padding:16px; border-radius:12px; }
+  h1 { text-align:center; color:#38bdf8; }
+  h2 { color:#38bdf8; margin-top:0; }
+  label { display:block; margin-top:10px; font-size:14px; }
+  input, select { width:100%; padding:10px; margin-top:4px; border-radius:8px; border:none; font-size:16px; box-sizing:border-box; }
+  button { width:100%; margin-top:16px; padding:12px; background:#22c55e; color:#fff; border:none; border-radius:8px; font-size:18px; }
+  .result { display:none; }
+  .big { font-size:22px; color:#facc15; }
+  ul { padding-left:20px; }
+</style>
+</head>
+<body>
+<h1>💪 Fitness Planner</h1>
+
+<div class="card">
+  <h2>Aapki details</h2>
+  <label>Gender
+    <select id="gender"><option value="male">Male</option><option value="female">Female</option></select>
+  </label>
+  <label>Age (saal)<input type="number" id="age" placeholder="25"></label>
+  <label>Weight (kg)<input type="number" id="weight" placeholder="70"></label>
+  <label>Height (cm)<input type="number" id="height" placeholder="170"></label>
+  <label>Activity level
+    <select id="activity">
+      <option value="1.2">Bilkul kam (baithe rehna)</option>
+      <option value="1.375">Halka (hafte mein 1-3 din)</option>
+      <option value="1.55" selected>Medium (hafte mein 3-5 din)</option>
+      <option value="1.725">Zyada (hafte mein 6-7 din)</option>
+    </select>
+  </label>
+  <label>Goal
+    <select id="goal">
+      <option value="loss">Fat loss</option>
+      <option value="maintain">Maintain</option>
+      <option value="gain">Weight / muscle gain</option>
+    </select>
+  </label>
+  <button onclick="calculate()">Calculate karo</button>
+</div>
+
+<div class="card result" id="result">
+  <h2>Aapka plan</h2>
+  <p>BMI: <span class="big" id="bmi"></span> (<span id="bmiText"></span>)</p>
+  <p>Maintenance calories: <b id="tdee"></b> kcal</p>
+  <p>Roz ki calories: <span class="big" id="cal"></span> kcal</p>
+  <p>Protein: <span class="big" id="protein"></span> g</p>
+  <p>Fat: <b id="fat"></b> g &nbsp; Carbs: <b id="carbs"></b> g</p>
+  <p>Paani: <b id="water"></b> litre roz</p>
+  <h2>Exercise plan</h2>
+  <ul id="plan"></ul>
+</div>
+
+<script>
+function calculate() {
+  const gender = document.getElementById('gender').value;
+  const age = +document.getElementById('age').value;
+  const w = +document.getElementById('weight').value;
+  const h = +document.getElementById('height').value;
+  const act = +document.getElementById('activity').value;
+  const goal = document.getElementById('goal').value;
+  if (!age || !w || !h) { alert('Saari details bharo'); return; }
+
+  // BMR (Mifflin-St Jeor)
+  let bmr = 10*w + 6.25*h - 5*age + (gender === 'male' ? 5 : -161);
+  let tdee = bmr * act;
+
+  let cal = tdee, proteinPerKg = 1.6;
+  if (goal === 'loss') { cal = tdee - 500; proteinPerKg = 2.0; }
+  if (goal === 'gain') { cal = tdee + 400; proteinPerKg = 1.8; }
+
+  const protein = w * proteinPerKg;
+  const fat = (cal * 0.25) / 9;
+  const carbs = (cal - protein*4 - fat*9) / 4;
+  const bmi = w / Math.pow(h/100, 2);
+  let bmiText = bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Normal' : bmi < 30 ? 'Overweight' : 'Obese';
+
+  const plans = {
+    loss: [
+      'Roz 30-45 minute tez walk ya jogging (cardio)',
+      'Hafte mein 3 din full body strength: squats, pushups, lunges, rows',
+      'HIIT 15 minute, hafte mein 2 baar (jumping jacks, burpees, mountain climbers)',
+      'Roz 8-10 hazaar steps',
+      'Cheeni aur junk food kam karo, protein zyada lo'
+    ],
+    maintain: [
+      'Hafte mein 3-4 din strength training',
+      'Hafte mein 2 din 30 minute cardio',
+      'Roz 15 minute stretching ya yoga',
+      'Roz 7-8 hazaar steps'
+    ],
+    gain: [
+      'Hafte mein 4-5 din weight training (push, pull, legs split)',
+      'Bade exercises: squats, deadlift, bench press, shoulder press, pull-ups',
+      'Har exercise ke 3-4 set, 8-12 reps, dheere dheere weight badhao',
+      'Cardio kam rakho, hafte mein 1-2 baar halka',
+      'Roz 7-8 ghante neend, kyunki muscle aaram mein badhte hain'
+    ]
+  };
+
+  document.getElementById('bmi').textContent = bmi.toFixed(1);
+  document.getElementById('bmiText').textContent = bmiText;
+  document.getElementById('tdee').textContent = Math.round(tdee);
+  document.getElementById('cal').textContent = Math.round(cal);
+  document.getElementById('protein').textContent = Math.round(protein);
+  document.getElementById('fat').textContent = Math.round(fat);
+  document.getElementById('carbs').textContent = Math.round(carbs);
+  document.getElementById('water').textContent = (w * 0.035).toFixed(1);
+  document.getElementById('plan').innerHTML = plans[goal].map(p => '<li>' + p + '</li>').join('');
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
