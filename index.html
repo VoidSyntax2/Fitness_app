@@ -292,4 +292,138 @@ const G = {
   crunch:['Crunches','3 x 20','crunch','Lie on your back, knees bent, hands light behind your head.',['Lift your shoulders off the floor using your abs.','Pause briefly at the top.','Lower slowly.'],['Pulling on the neck','Using momentum','Lifting the lower back']],
   glute:['Glute Bridge','4 x 15','bridge','Lie on your back, knees bent, feet flat and hip width apart.',['Push through your heels and lift your hips.','Squeeze glutes hard at the top.','Lower slowly.'],['Overarching the back','Pushing through toes','Not reaching full hip extension']],
   jack:['Jumping Jacks','4 x 40 sec','jack','Stand tall, feet together, arms at your sides.',['Jump feet apart while raising arms overhead.','Jump back to the start.','Keep a steady rhythm.'],['Landing stiff-legged','Slouching','Going too fast and losing form']],
+  burpee:['Burpees','4 x 10'tyle="cursor:default">No data yet. Tap the three dots, then My Details.</div>
+  <div class="sec">Water Tracker</div>
+  <div class="wcard" style="text-align:center;cursor:default">
+    <div style="font-size:32px;font-weight:900;color:var(--accent)"><span id="wCount">0</span> glasses</div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn" onclick="addWater(1)">+ Glass</button>
+      <button class="btn" onclick="addWater(-1)">- Glass</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="page" id="progress">
+  <div class="hello">Your <span>Progress</span></div>
+  <div class="sub">Log your weight and track the change.</div>
+  <div class="wcard" style="cursor:default">
+    <input id="logW" type="number" placeholder="Today's weight (kg)" class="inp">
+    <button class="btn" style="width:100%;margin-top:10px" onclick="logWeight()">Save Weight</button>
+  </div>
+  <div class="sec">History</div>
+  <div id="hist"></div>
+  <div class="sec">Workouts Done</div>
+  <div class="wcard" style="text-align:center;cursor:default">
+    <div style="font-size:32px;font-weight:900;color:var(--accent)" id="doneCount">0</div>
+    <button class="btn" style="width:100%;margin-top:10px" onclick="addDone()">I finished a workout</button>
+  </div>
+</div>
+
+<!-- DETAILS -->
+<div class="page" id="details">
+  <div class="hello">My <span>Details</span></div>
+  <div class="sub">We use this to calculate your calories and protein.</div>
+  <div class="wcard" style="cursor:default">
+    <label class="lb">Name</label><input id="dName" class="inp" placeholder="Your name">
+    <label class="lb">Gender</label>
+    <select id="dGender" class="inp"><option value="male">Male</option><option value="female">Female</option></select>
+    <label class="lb">Age</label><input id="dAge" type="number" class="inp" placeholder="25">
+    <label class="lb">Weight (kg)</label><input id="dWeight" type="number" class="inp" placeholder="70">
+    <label class="lb">Height (cm)</label><input id="dHeight" type="number" class="inp" placeholder="168">
+    <label class="lb">Activity</label>
+    <select id="dAct" class="inp">
+      <option value="1.2">Sedentary</option>
+      <option value="1.375">Light (1-3 days a week)</option>
+      <option value="1.55" selected>Moderate (3-5 days a week)</option>
+      <option value="1.725">Very active (6-7 days a week)</option>
+    </select>
+    <label class="lb">Goal</label>
+    <select id="dGoal" class="inp">
+      <option value="loss">Fat loss</option>
+      <option value="maintain">Maintain</option>
+      <option value="gain">Muscle gain</option>
+    </select>
+    <button class="btn" style="width:100%;margin-top:14px" onclick="saveDetails()">Save and Calculate</button>
+  </div>
+</div>
+
+<!-- THEME -->
+<div class="page" id="theme">
+  <div class="hello">App <span>Theme</span></div>
+  <div class="sub">Pick your colour and mode.</div>
+  <div class="grid">
+    <div class="wcard" onclick="setTheme('red')"><div class="ic">🔴</div><h3>Fire Red</h3></div>
+    <div class="wcard" onclick="setTheme('blue')"><div class="ic">🔵</div><h3>Ocean Blue</h3></div>
+    <div class="wcard" onclick="setTheme('green')"><div class="ic">🟢</div><h3>Neon Green</h3></div>
+    <div class="wcard" onclick="setTheme('purple')"><div class="ic">🟣</div><h3>Royal Purple</h3></div>
+  </div>
+  <button class="btn" style="width:100%;margin-top:16px" onclick="toggleLight()">Switch Dark / Light mode</button>
+</div>
+
+<!-- SETTINGS -->
+<div class="page" id="settings">
+  <div class="hello"><span>Settings</span></div>
+  <div class="sub">Control your app.</div>
+  <div class="wcard" style="cursor:default">
+    <label class="lb">Touch bubbles</label>
+    <select id="sBub" class="inp" onchange="saveSettings()"><option value="on">On</option><option value="off">Off</option></select>
+    <button class="btn" style="width:100%;margin-top:14px" onclick="resetAll()">Reset all data</button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="about">
+  <div class="hello">About <span>IRONPULSE</span></div>
+  <div class="sub">Version 1.0</div>
+  <div class="wcard" style="cursor:default">A simple fitness planner for workouts, calories, protein and progress. These numbers are estimates. If you have a medical condition, please talk to a doctor or dietitian before changing your diet.</div>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeEx()">
+  <div class="sheet">
+    <span class="close" onclick="closeEx()">&times;</span>
+    <h2 id="mName"></h2>
+    <div class="meta" id="mMeta"></div>
+    <div class="stage"><canvas id="cv" width="600" height="360"></canvas></div>
+    <h4>Starting position</h4>
+    <div id="mPos" style="font-size:14px;line-height:1.6"></div>
+    <h4>How to do it</h4>
+    <ol id="mSteps"></ol>
+    <h4>Common mistakes</h4>
+    <ul id="mMist"></ul>
+  </div>
+</div>
+
+<div class="tabbar">
+  <div class="tab active" onclick="openPage('home')" data-p="home"><i>🏠</i>Home</div>
+  <div class="tab" onclick="openPage('workouts')" data-p="workouts"><i>🏋️</i>Workouts</div>
+  <div class="tab" onclick="openPage('plan')" data-p="plan"><i>📅</i>Plan</div>
+  <div class="tab" onclick="openPage('diet')" data-p="diet"><i>🥗</i>Diet</div>
+  <div class="tab" onclick="openPage('progress')" data-p="progress"><i>📈</i>Progress</div>
+</div>
+
+<script>
+const W = {
+  chest:[['Push-ups','4 x 15'],['Bench Press','4 x 10'],['Incline Dumbbell Press','3 x 12'],['Chest Fly','3 x 12'],['Dips','3 x 10']],
+  back:[['Pull-ups','4 x 8'],['Bent-over Row','4 x 10'],['Lat Pulldown','3 x 12'],['Deadlift','3 x 6'],['Face Pull','3 x 15']],
+  legs:[['Squats','4 x 12'],['Lunges','3 x 12 each'],['Leg Press','4 x 10'],['Romanian Deadlift','3 x 10'],['Calf Raises','4 x 20']],
+  arms:[['Barbell Curl','4 x 10'],['Hammer Curl','3 x 12'],['Triceps Pushdown','4 x 12'],['Skull Crushers','3 x 10'],['Dips','3 x 10']],
+  abs:[['Plank','3 x 60 sec'],['Crunches','3 x 20'],['Leg Raises','3 x 15'],['Russian Twist','3 x 20'],['Mountain Climbers','3 x 30 sec']],
+  cardio:[['Brisk Walk or Jog','30 min'],['Jump Rope','5 x 1 min'],['Burpees','4 x 12'],['High Knees','4 x 40 sec'],['Cycling','30 min']]
+};
+// Exercise guide: key -> [name, sets, motion, position, steps, mistakes]
+const G = {
+  pushup:['Push-ups','4 x 15','push','Hands slightly wider than shoulders, body in a straight line from head to heels.',['Lower your chest to just above the floor.','Keep elbows at about 45 degrees from your body.','Press back up until arms are straight.'],['Sagging hips','Flaring elbows wide','Half reps']],
+  bench:['Bench Press','4 x 10','press','Lie flat, eyes under the bar, feet planted, shoulder blades pulled together.',['Unrack and hold the bar over your chest.','Lower it slowly to mid chest.','Press up and slightly back to the start.'],['Bouncing the bar','Lifting hips off the bench','Wrists bent back']],
+  squat:['Squats','4 x 12','squat','Feet shoulder width, toes slightly out, chest up.',['Push hips back and bend knees together.','Go down until thighs are parallel to the floor.','Drive through your heels to stand.'],['Knees caving in','Heels lifting','Rounded back']],
+  deadlift:['Deadlift','4 x 6','hinge','Bar over mid-foot, feet hip width, grip just outside the knees, back flat.',['Brace your core and pull the slack out of the bar.','Push the floor away and stand tall with the bar close to your legs.','Lower by pushing hips back, bar sliding down your thighs.'],['Rounding the lower back','Bar drifting away from the body','Jerking the bar off the floor']],
+  row:['Bent-over Row','4 x 10','row','Hinge forward with a flat back, knees slightly bent, arms hanging.',['Pull the weight toward your lower ribs.','Squeeze your shoulder blades together.','Lower with control.'],['Using momentum','Standing too upright','Shrugging shoulders']],
+  pullup:['Pull-ups','4 x 8','pull','Hang from the bar with an overhand grip a bit wider than shoulders.',['Pull your chest toward the bar.','Chin goes over the bar.','Lower slowly to a full hang.'],['Kipping','Half range','Craning the neck']],
+  lunge:['Lunges','3 x 12 each','lunge','Stand tall, feet hip width, core tight.',['Step forward and lower your back knee toward the floor.','Keep front knee over the ankle.','Push through the front heel to return.'],['Short steps','Leaning forward','Knee collapsing inward']],
+  curl:['Biceps Curl','3 x 12','curl','Stand tall, dumbbells at your sides, palms forward, elbows tucked.',['Curl the weights up without moving elbows.','Squeeze at the top.','Lower slowly.'],['Swinging the body','Elbows drifting forward','Dropping the weight fast']],
+  shoulder:['Shoulder Press','3 x 10','ohp','Dumbbells at shoulder height, core tight, feet shoulder width.',['Press the weights straight overhead.','Finish with arms near straight, not locked hard.','Lower to shoulder height.'],['Arching the lower back','Pressing forward','Shrugging up']],
+  plank:['Plank','3 x 45 sec','plank','Forearms on the floor, elbows under shoulders, body in a straight line.',['Squeeze glutes and tighten your core.','Look at the floor, neck neutral.','Hold and breathe steadily.'],['Hips too high','Hips sagging','Holding your breath']],
+  crunch:['Crunches','3 x 20','crunch','Lie on your back, knees bent, hands light behind your head.',['Lift your shoulders off the floor using your abs.','Pause briefly at the top.','Lower slowly.'],['Pulling on the neck','Using momentum','Lifting the lower back']],
+  glute:['Glute Bridge','4 x 15','bridge','Lie on your back, knees bent, feet flat and hip width apart.',['Push through your heels and lift your hips.','Squeeze glutes hard at the top.','Lower slowly.'],['Overarching the back','Pushing through toes','Not reaching full hip extension']],
+  jack:['Jumping Jacks','4 x 40 sec','jack','Stand tall, feet together, arms at your sides.',['Jump feet apart while raising arms overhead.','Jump back to the start.','Keep a steady rhythm.'],['Landing stiff-legged','Slouching','Going too fast and losing form']],
   burpee:['Burpees','4 x 10'
